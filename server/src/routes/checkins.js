@@ -24,7 +24,7 @@ router.put(
     const checkIn = await CheckIn.findOneAndUpdate(
       { userId: req.userId, date },
       { mood, energy, sleepHours },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+      { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
     res.json(checkIn);
   })

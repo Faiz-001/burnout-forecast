@@ -23,13 +23,12 @@ const taskSchema = new mongoose.Schema(
 );
 
 // Runs on create and on save(), so edits are checked too
-taskSchema.pre('validate', function (next) {
+taskSchema.pre('validate', function () {
   if (TIME.test(this.startTime ?? '') && TIME.test(this.endTime ?? '')) {
     if (toMinutes(this.endTime) <= toMinutes(this.startTime)) {
       this.invalidate('endTime', 'End time must be after the start time');
     }
   }
-  next();
 });
 
 export default mongoose.model('Task', taskSchema);

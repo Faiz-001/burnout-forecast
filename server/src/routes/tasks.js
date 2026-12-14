@@ -4,7 +4,8 @@ import Task from '../models/Task.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 
 const router = Router();
-const EDITABLE = ['title', 'date', 'startTime', 'endTime', 'importance', 'completed'];
+const MAX_TASKS = 300;
+const EDITABLE =['title', 'date', 'startTime', 'endTime', 'importance', 'completed'];
 
 const pick = (body) =>
   Object.fromEntries(EDITABLE.filter((k) => body[k] !== undefined).map((k) => [k, body[k]]));
@@ -29,6 +30,10 @@ router.get(
 router.post(
   '/',
   asyncHandler(async (req, res) => {
+    // Keeps a single anonymous user from filling the free database
+    if ((await Task.countDocuments({ userId: req.userId })) >= MAX_TASKS) {
+      return res.status(400).json({ error: `Task limit reached (${MAX_TASKS}). Delete some tasks first.` });
+    }
     const task = await Task.create({ ...pick(req.body), userId: req.userId });
     res.status(201).json(task);
   })
