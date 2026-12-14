@@ -4,8 +4,8 @@
 
 Built solo for **Ryze Hacks 2026**, track: Student Wellbeing and Productivity.
 
-- Live app: _add your Render URL here_
-- Demo video: _add your YouTube link here_
+- Live app: https://burnout-forecast.onrender.com
+- Demo video: https://youtu.be/M8nkmaR2sDE
 
 ![Forecast and tips](docs/forecast-tips.png)
 
